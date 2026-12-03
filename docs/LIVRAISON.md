@@ -26,7 +26,7 @@ Oracle JDK 27+35-2325, Maven 3.9.16 fourni par IntelliJ IDEA 2026.2.3, JavaFX 27
 
 - Site client JavaFX avec connexion, inscription, profil, films, filtres, salles, séances, plan de sièges et notifications.
 - Prix en millimes, holds temporaires, simulation carte/cinéma/portefeuille, annulation, historique, QR et export PNG.
-- Administration des films, cinémas, salles, sièges, séances, comptes et réservations. Tableau de bord, analyse de ventes, annonces et validation de l’admission.
+- Administration des films, cinémas, salles, sièges, séances, comptes et réservations. Tableau de bord, analyse de ventes, annonces, validation de l’admission et journal récent de la supervision.
 - H2 stocke comptes, films, cinémas, salles, sièges, séances, réservations, places, revendications actives, billets, paiements, annonces et événements en attente. La clé de revendication empêche les doublons. Les sessions sont en mémoire.
 - Les 12 scènes de films fictifs ont été générées pour CineBook et sont livrées dans l’[atlas d’illustrations](../cinebook-desktop/src/main/resources/film-artwork.png).
 
@@ -42,7 +42,7 @@ Oracle JDK 27+35-2325, Maven 3.9.16 fourni par IntelliJ IDEA 2026.2.3, JavaFX 27
 | CORBA | `idlj -fall` exécuté, serveur et client lancés. Résolution COS Naming et retour de 37.800 TND. Une quantité nulle produit l’exception IDL prévue. |
 | Interface | Parcours client réel avec un observateur connecté. Le second plan affiche C5 réservé. Le QR se décode vers l’identifiant affiché. Le tableau de bord et une annonce UDP ont été vérifiés. |
 
-Le [tableau des TP](../TP_MAPPING.md) associe chaque protocole à son scénario. Le [guide de soutenance](DEMONSTRATION.md) donne l’ordre des écrans et la commande de la course C5. Les [captures](../screenshots) documentent les parcours graphiques. Les résultats CLI se reproduisent avec les scripts de vérification.
+Le [tableau des TP](../TP_MAPPING.md) associe chaque protocole à son scénario. Le [guide de soutenance](DEMONSTRATION.md) donne l’ordre des écrans et la commande de la course C5. Les [captures](../screenshots) documentent les parcours graphiques. Les résultats CLI se reproduisent avec les scripts de vérification. Les journaux locaux de la dernière vérification se trouvent dans `data/verification`.
 
 ## Périmètre restant
 

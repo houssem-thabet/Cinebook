@@ -19,6 +19,7 @@ final class CinemaService {
     private final long holdMillis;
     final AtomicLong requests = new AtomicLong(), successes = new AtomicLong(), failures = new AtomicLong();
     final AtomicLong conflicts = new AtomicLong(), connections = new AtomicLong();
+    private final Deque<String[]> activity = new ArrayDeque<>();
     final long started = System.currentTimeMillis();
     AnnouncementHub udp;
     java.util.function.Supplier<String[][]> monitor = () -> new String[0][];
@@ -56,10 +57,18 @@ final class CinemaService {
                     }
                 }
             }
+            switch (request.operation()) {
+                case HOLD, PAY, CANCEL, RELEASE, VERIFY, ANNOUNCE, CANCEL_SCREENING ->
+                    activity(request.operation().name()+" completed");
+                default -> { }
+            }
             successes.incrementAndGet();
             return response;
         } catch (DomainError e) {
-            if (e.code.equals("SEAT_CONFLICT")) conflicts.incrementAndGet();
+            if (e.code.equals("SEAT_CONFLICT")) {
+                conflicts.incrementAndGet();
+                activity("Seat conflict rejected");
+            }
             failures.incrementAndGet();
             return Response.error(request, e.code, e.getMessage());
         } catch (IllegalArgumentException | DateTimeException e) {
@@ -281,7 +290,15 @@ final class CinemaService {
         result.add(new String[]{"Failed requests",failures.toString()});
         result.add(new String[]{"Seat conflicts",conflicts.toString()});
         Collections.addAll(result,monitor.get());
+        synchronized (activity) { result.addAll(activity); }
         return result.toArray(String[][]::new);
+    }
+
+    void activity(String message) {
+        synchronized (activity) {
+            activity.addFirst(new String[]{"Log "+java.time.Instant.now().toString(),message});
+            if (activity.size()>15) activity.removeLast();
+        }
     }
 
     static void event(Connection c,String type,long screening) throws SQLException {

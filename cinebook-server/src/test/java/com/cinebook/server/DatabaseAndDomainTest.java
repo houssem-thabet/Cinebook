@@ -53,9 +53,9 @@ class DatabaseAndDomainTest {
                 () -> update(c,"INSERT INTO claims VALUES(?,?,?)",1,"C5",second));
             assertEquals("23505",error.getSQLState());
             c.rollback();
-            assertEquals("1",rows(c,"SELECT COUNT(*) FROM reservations")[0][0]);
-            assertEquals("C5",rows(c,"SELECT seat FROM claims")[0][0]);
-            assertEquals("1",rows(c,"SELECT COUNT(*) FROM claims")[0][0]);
+            assertEquals("1",rows(c,"SELECT COUNT(*) FROM reservations WHERE screening_id=1")[0][0]);
+            assertEquals("C5",rows(c,"SELECT seat FROM claims WHERE screening_id=1")[0][0]);
+            assertEquals("1",rows(c,"SELECT COUNT(*) FROM claims WHERE screening_id=1")[0][0]);
         }
     }
 

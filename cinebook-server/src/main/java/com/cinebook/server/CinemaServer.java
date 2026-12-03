@@ -55,6 +55,7 @@ public final class CinemaServer implements AutoCloseable {
         },1,1,TimeUnit.SECONDS);
         timers.scheduleWithFixedDelay(publisher::pump,0,400,TimeUnit.MILLISECONDS);
         acceptor = Thread.ofPlatform().name("cinebook-tcp").start(this::accept);
+        service.activity("Server listening on "+bind+":"+port()+" · UDP "+udpPort());
         LOG.info("CineBook listening on {}:{} (UDP {})",bind,port(),udpPort());
     }
 

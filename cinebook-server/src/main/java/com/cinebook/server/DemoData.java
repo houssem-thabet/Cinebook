@@ -46,6 +46,12 @@ final class DemoData {
         user(c, "admin", "Admin", "ADMIN", "CineAdmin27!");
         user(c, "demo1", "Amira", "CUSTOMER", "CineDemo27!");
         user(c, "demo2", "Youssef", "CUSTOMER", "CineDemo27!");
+        long user=Long.parseLong(rows(c,"SELECT id FROM users WHERE username='demo1'")[0][0]);
+        long show=Long.parseLong(rows(c,"SELECT MAX(id) FROM screenings")[0][0]);
+        String sample=Bookings.hold(c,user,java.util.UUID.randomUUID().toString(),show,Set.of("B2","B3"),300_000)[0][0];
+        Bookings.pay(c,user,sample,"CINEMA",false);
+        // The sample is initial history. Live events describe actions after startup.
+        update(c,"DELETE FROM outbox WHERE screening=?",show);
         update(c, "INSERT INTO demo_seed VALUES(1)");
     }
 

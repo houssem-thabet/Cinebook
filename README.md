@@ -36,7 +36,7 @@ Le lancement groupé ouvre le courtier, le serveur, deux clients et l’administ
 | Client 2 | `demo2` | `CineDemo27!` |
 | Administration | `admin` | `CineAdmin27!` |
 
-Le fichier H2 se trouve dans `data/cinebook.mv.db`. Les séances sont générées pour les sept jours suivant la première initialisation. Pour une nouvelle démonstration, arrêter le serveur puis lancer `.\scripts\reset-demo-database.ps1`. Le script renomme le fichier en sauvegarde. Le démarrage suivant régénère les séances.
+Le fichier H2 se trouve dans `data/cinebook.mv.db`. Les données initiales comprennent douze films, trois cinémas, six salles, des séances sur sept jours et une réservation d’exemple distincte de la course C5. Pour une nouvelle démonstration, arrêter le serveur puis lancer `.\scripts\reset-demo-database.ps1`. Le script renomme le fichier en sauvegarde. Le démarrage suivant régénère les séances.
 
 ### Ports et réseau local
 

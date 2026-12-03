@@ -254,8 +254,14 @@ public final class AdminApp extends DesktopApp {
 
     private void monitor() {
         render("Server monitor","Service status, connection counts and reservation conflicts.");
-        request(Operation.STATS,result -> content.getChildren().addAll(button("Refresh",this::monitor),
-            table(result.rows(),new Column("Metric",0),new Column("Value",1))));
+        request(Operation.STATS,result -> {
+            String[][] metrics=Arrays.stream(result.rows()).filter(row -> !row[0].startsWith("Log ")).toArray(String[][]::new);
+            String[][] log=Arrays.stream(result.rows()).filter(row -> row[0].startsWith("Log "))
+                .map(row -> new String[]{row[0].substring(4),row[1]}).toArray(String[][]::new);
+            content.getChildren().addAll(button("Refresh",this::monitor),
+                table(metrics,new Column("Metric",0),new Column("Value",1)),
+                label("Recent server activity","section"),table(log,new Column("UTC",0),new Column("Event",1)));
+        });
     }
 
     private void form(String title,String instructions,Consumer<String[]> submit,Runnable back,Field... fields) {

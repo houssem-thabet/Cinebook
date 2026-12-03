@@ -1,0 +1,7 @@
+module cinebookPricing {
+    exception InvalidQuote { string reason; };
+    interface CinemaPricing {
+        long quote(in long baseMillimes, in string format, in string category,
+                   in long quantity, in long discountPercent) raises (InvalidQuote);
+    };
+};

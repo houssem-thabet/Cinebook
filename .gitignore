@@ -1,0 +1,9 @@
+target/
+out/
+.mvn-cache/
+data/
+*.log
+.idea/workspace.xml
+.idea/shelf/
+.idea/dataSources/
+.env

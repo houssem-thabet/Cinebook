@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Customer Client 1" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.cinebook.desktop.CustomerMain" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="VM_PARAMETERS" value="--enable-native-access=ALL-UNNAMED" />
+    <module name="cinebook-desktop" />
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>

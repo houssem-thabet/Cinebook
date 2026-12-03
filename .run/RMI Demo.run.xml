@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="RMI Demo" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.cinebook.server.RmiDemo" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+
+    <module name="cinebook-server" />
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>

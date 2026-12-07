@@ -12,8 +12,12 @@ function Get-CineBookJava {
 
 function Start-CineBookProcess([string]$module,[string]$main,[string[]]$properties,[string]$logPath,[switch]$Visible,[string[]]$extraClassPath,[string[]]$arguments) {
     $classpath = (@($extraClassPath) + @(Get-CineBookRuntime $module) | Where-Object { $_ }) -join ';'
-    $quoted = @($properties) + @('-cp',$classpath,$main) + @($arguments) | ForEach-Object {
-        if ($_ -match '[\s"]') { '"' + $_.Replace('"','\"') + '"' } else { $_ }
+    $javaArgs = @($properties) + @('-cp',$classpath,$main) + @($arguments)
+    # Windows PowerShell 5.1 rejects null entries from omitted optional arrays.
+    $quoted = $javaArgs | Where-Object { $null -ne $_ } | ForEach-Object {
+        if ($_ -eq '') { '""' }
+        elseif ($_ -match '[\s"]') { '"' + $_.Replace('"','\"') + '"' }
+        else { $_ }
     }
     $parameters = @{
         FilePath = (Get-CineBookJava)

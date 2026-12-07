@@ -17,7 +17,15 @@
 | 15–17 | Clients JavaFX, administration, tableaux de bord et supervision | Parcours graphique avec deux clients et un administrateur, captures issues des scènes réelles. |
 | 18–20 | Tests, interface, scripts, configurations IntelliJ et dossier académique | Voir le rapport de livraison, les sources Mermaid et les captures. |
 
+## Exécution locale du 5 décembre 2026
+
+- Le build Maven sous JDK 27 a réussi. Les 15 tests serveur ont réussi, dont les courses de réservation entre clients TCP indépendants avec vérification des revendications dans H2.
+- Le lanceur groupé a signalé cinq processus actifs. Windows a confirmé les deux fenêtres client et la fenêtre d’administration. Le serveur écoutait sur TCP 5000 et UDP 5001. Le client RMI/JNDI a lu les douze films du catalogue.
+
 ## Vérifications restantes et extensions
+
+- Correctif du lanceur groupé sous Windows PowerShell 5.1. Les arguments facultatifs absents sont retirés avant l’appel à `Start-Process`. Le démarrage des cinq processus, la lecture du catalogue par RMI et l’arrêt groupé ont été vérifiés avec cette version.
+- Le lanceur réutilise le serveur et le courtier encore actifs et rouvre les fenêtres fermées. Vérification sous Windows PowerShell 5.1 avec les trois interfaces fermées, puis avec les cinq processus actifs. Le second lancement a conservé les cinq PID.
 
 - Faire une démonstration entre deux ordinateurs du même LAN. Les ports de départ sont configurables. Les tests réalisés utilisent des processus sur le même poste.
 - Ouvrir et exécuter les configurations `.run` depuis IntelliJ après import Maven. Les scripts PowerShell servent de voie de lancement vérifiée.
